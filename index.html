@@ -43,6 +43,7 @@ button:active{transform:scale(.97)}
 .bt{display:flex;gap:8px;margin-top:12px}.bt button{flex:1;padding:14px;font-size:16px;font-weight:700}
 #rvb{background:#ff6b57;border:0}
 .dp{margin:8px 0 0;padding-inline-start:18px;font-weight:500;font-size:14px}
+.ap{margin-top:7px;font-weight:500;font-size:14.5px;line-height:1.45}
 </style></head><body>
 <div id="app">
 <h1>📸 Zoonotic Slides – Lesion Photos</h1>
@@ -70,7 +71,7 @@ $("lb").onclick=function(){$("lb").style.display="none"};
 var deck=[];
 function nxt(){if(!deck.length){DATA.forEach(function(d){d.rows.forEach(function(r){deck.push([d,r])})});for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=deck[i];deck[i]=deck[j];deck[j]=x}}
 var p=deck.pop();$("dst").innerHTML=p[1].imgs.map(function(s){return '<div class="ph"><img src="'+s+'"></div>'}).join("");
-$("dtx").innerHTML="<small>"+p[0].e+" "+p[0].n+"</small>"+p[1].name;$("dans").classList.remove("on");$("rvb").style.display="";
+$("dtx").innerHTML="<small>"+p[0].e+" "+p[0].n+"</small>"+p[1].name+(p[1].pts.length?'<div class="ap">'+p[1].pts[0]+"</div>":"");$("dans").classList.remove("on");$("rvb").style.display="";
 [].forEach.call($("dst").querySelectorAll(".ph"),function(e){e.onclick=function(){$("lbi").src=e.firstChild.src;$("lb").style.display="grid"}});window.scrollTo(0,0)}
 function sm(x){document.body.classList.toggle("test",x);$("m1").className=x?"":"on";$("m2").className=x?"on":"";if(x)nxt()}
 $("m1").onclick=function(){sm(false)};$("m2").onclick=function(){sm(true)};
