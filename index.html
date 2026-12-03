@@ -35,12 +35,20 @@ button:active{transform:scale(.97)}
 .rv{display:none;width:100%;border-radius:0;padding:14px;font-size:16px;font-weight:700;background:#ff6b57;border:0}
 .kw,.sub,.note,.pts{display:none!important}
 .test .row:not(.shown) .ans{display:none}.test .row:not(.shown) .rv{display:block}
+.test #menu,.test #view{display:none!important}
+#drill{display:none}.test #drill{display:block}
+#dans{display:none;margin-top:12px}#dans.on{display:block}
+#dans .dn{background:#ffe08a;color:#1a2b45;border-radius:14px;padding:12px 15px;font-weight:800;font-size:17px}
+#dans .dn small{display:block;font-weight:600;font-size:13px;margin-bottom:3px}
+.bt{display:flex;gap:8px;margin-top:12px}.bt button{flex:1;padding:14px;font-size:16px;font-weight:700}
+#rvb{background:#ff6b57;border:0}
 </style></head><body>
 <div id="app">
 <h1>📸 Zoonotic Slides – Lesion Photos</h1>
 <div class="sub">Real photos from your slides PDF. Pick a disease: each photo has its lesion name and the points to identify it.</div>
 <div class="tg" id="tg"><button id="m1" class="on">📖 Study</button><button id="m2">🎯 Test yourself</button></div>
 <div id="menu"><div class="grid" id="grid"></div></div>
+<div id="drill"><div class="row" style="margin-top:6px"><div class="stage" id="dst"></div></div><div id="dans"><div class="dn" id="dtx"></div></div><div class="bt"><button id="rvb">👁 Show answer</button><button id="nxb">Next ➜</button></div></div>
 <div id="view" class="hide">
  <div class="bar"><button id="back">← All diseases</button></div>
  <div id="dtitle"></div><div id="kw"></div><div id="rows"></div>
@@ -54,13 +62,18 @@ function menu(){var g=$("grid");DATA.forEach(function(d,i){var c=document.create
 function open_(i){cur=i;var d=DATA[i];$("menu").classList.add("hide");$("view").classList.remove("hide");window.scrollTo(0,0);
  $("dtitle").textContent=d.e+" "+(i+1)+". "+d.n;
  $("kw").innerHTML=d.kw.length?'<div class="kw"><h4>🔑 Key words</h4><ul>'+d.kw.map(function(k){return "<li>"+k+"</li>"}).join("")+'</ul></div>':"";
- var h="";d.rows.forEach(function(r,k){h+='<div class="row"><div class="stage">'+r.imgs.map(function(s){return '<div class="ph"><img src="'+s+'" loading="lazy"></div>'}).join("")+'</div><button class="rv">👁 Tap to reveal the name</button><div class="ans"><div class="cap"><b>'+(k+1)+'</b><span>'+r.name+'</span></div><div class="pts"><ul>'+r.pts.map(function(p){return "<li>"+p+"</li>"}).join("")+'</ul></div></div></div>'});
+ var h="";d.rows.forEach(function(r,k){h+='<div class="row"><div class="stage">'+r.imgs.map(function(s){return '<div class="ph"><img src="'+s+'" loading="lazy"></div>'}).join("")+'</div><div class="ans"><div class="cap"><b>'+(k+1)+'</b><span>'+r.name+'</span></div><div class="pts"><ul>'+r.pts.map(function(p){return "<li>"+p+"</li>"}).join("")+'</ul></div></div></div>'});
  $("rows").innerHTML=h;
  [].forEach.call(document.querySelectorAll(".ph"),function(e){e.onclick=function(){$("lbi").src=e.firstChild.src;$("lb").style.display="grid"}})}
 $("lb").onclick=function(){$("lb").style.display="none"};
-function sm(x){document.body.classList.toggle("test",x);$("m1").className=x?"":"on";$("m2").className=x?"on":"";document.querySelectorAll(".row").forEach(function(r){r.classList.remove("shown")})}
+var deck=[];
+function nxt(){if(!deck.length){DATA.forEach(function(d){d.rows.forEach(function(r){deck.push([d,r])})});for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=deck[i];deck[i]=deck[j];deck[j]=x}}
+var p=deck.pop();$("dst").innerHTML=p[1].imgs.map(function(s){return '<div class="ph"><img src="'+s+'"></div>'}).join("");
+$("dtx").innerHTML="<small>"+p[0].e+" "+p[0].n+"</small>"+p[1].name;$("dans").classList.remove("on");$("rvb").style.display="";
+[].forEach.call($("dst").querySelectorAll(".ph"),function(e){e.onclick=function(){$("lbi").src=e.firstChild.src;$("lb").style.display="grid"}});window.scrollTo(0,0)}
+function sm(x){document.body.classList.toggle("test",x);$("m1").className=x?"":"on";$("m2").className=x?"on":"";if(x)nxt()}
 $("m1").onclick=function(){sm(false)};$("m2").onclick=function(){sm(true)};
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rv");if(b)b.closest(".row").classList.add("shown")});
+$("rvb").onclick=function(){$("dans").classList.add("on");$("rvb").style.display="none"};$("nxb").onclick=nxt;
 $("back").onclick=function(){$("view").classList.add("hide");$("menu").classList.remove("hide")};
 $("pd").onclick=function(){open_((cur+DATA.length-1)%DATA.length)};$("nd").onclick=function(){open_((cur+1)%DATA.length)};
 menu();
