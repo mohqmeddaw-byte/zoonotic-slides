@@ -31,10 +31,15 @@ button:active{transform:scale(.97)}
 #lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:9;padding:10px}
 #lb img{max-width:100%;max-height:100%;border-radius:10px}
 .hide{display:none!important}
+.tg{display:flex;gap:0;margin:10px 0;border-radius:12px;overflow:hidden;border:1px solid #4a90ff}.tg button{flex:1;border:0;border-radius:0;background:#0f2442;padding:11px;font-size:15px;font-weight:700}.tg button.on{background:#1c56c4}
+.rv{display:none;width:100%;border-radius:0;padding:14px;font-size:16px;font-weight:700;background:#ff6b57;border:0}
+.test .kw,.test .sub,.test .note,.test .pts{display:none!important}
+.test .row:not(.shown) .ans{display:none}.test .row:not(.shown) .rv{display:block}
 </style></head><body>
 <div id="app">
 <h1>📸 Zoonotic Slides – Lesion Photos</h1>
 <div class="sub">Real photos from your slides PDF. Pick a disease: each photo has its lesion name and the points to identify it.</div>
+<div class="tg" id="tg"><button id="m1" class="on">📖 Study</button><button id="m2">🎯 Test yourself</button></div>
 <div id="menu"><div class="grid" id="grid"></div></div>
 <div id="view" class="hide">
  <div class="bar"><button id="back">← All diseases</button></div>
@@ -49,10 +54,13 @@ function menu(){var g=$("grid");DATA.forEach(function(d,i){var c=document.create
 function open_(i){cur=i;var d=DATA[i];$("menu").classList.add("hide");$("view").classList.remove("hide");window.scrollTo(0,0);
  $("dtitle").textContent=d.e+" "+(i+1)+". "+d.n;
  $("kw").innerHTML=d.kw.length?'<div class="kw"><h4>🔑 Key words</h4><ul>'+d.kw.map(function(k){return "<li>"+k+"</li>"}).join("")+'</ul></div>':"";
- var h="";d.rows.forEach(function(r,k){h+='<div class="row"><div class="stage">'+r.imgs.map(function(s){return '<div class="ph"><img src="'+s+'" loading="lazy"></div>'}).join("")+'</div><div class="cap"><b>'+(k+1)+'</b><span>'+r.name+'</span></div><div class="pts"><ul>'+r.pts.map(function(p){return "<li>"+p+"</li>"}).join("")+'</ul></div></div>'});
+ var h="";d.rows.forEach(function(r,k){h+='<div class="row"><div class="stage">'+r.imgs.map(function(s){return '<div class="ph"><img src="'+s+'" loading="lazy"></div>'}).join("")+'</div><button class="rv">👁 Tap to reveal the name</button><div class="ans"><div class="cap"><b>'+(k+1)+'</b><span>'+r.name+'</span></div><div class="pts"><ul>'+r.pts.map(function(p){return "<li>"+p+"</li>"}).join("")+'</ul></div></div></div>'});
  $("rows").innerHTML=h;
  [].forEach.call(document.querySelectorAll(".ph"),function(e){e.onclick=function(){$("lbi").src=e.firstChild.src;$("lb").style.display="grid"}})}
 $("lb").onclick=function(){$("lb").style.display="none"};
+function sm(x){document.body.classList.toggle("test",x);$("m1").className=x?"":"on";$("m2").className=x?"on":"";document.querySelectorAll(".row").forEach(function(r){r.classList.remove("shown")})}
+$("m1").onclick=function(){sm(false)};$("m2").onclick=function(){sm(true)};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rv");if(b)b.closest(".row").classList.add("shown")});
 $("back").onclick=function(){$("view").classList.add("hide");$("menu").classList.remove("hide")};
 $("pd").onclick=function(){open_((cur+DATA.length-1)%DATA.length)};$("nd").onclick=function(){open_((cur+1)%DATA.length)};
 menu();
